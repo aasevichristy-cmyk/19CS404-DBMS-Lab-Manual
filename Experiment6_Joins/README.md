@@ -1,213 +1,427 @@
-# Experiment 7: PL/SQL – Variables, Control Structures and Loops
-NAME: LEKSHMEENDHRA S
-REG NO:212225040198
+# Experiment 6: Joins
 
 ## AIM
-To write and execute simple PL/SQL programs using variables, loops, and conditional statements.
-
+To study and implement different types of joins.
 
 ## THEORY
 
-PL/SQL, which stands for Procedural Language extensions to the Structured Query Language (SQL). It is a combination of SQL along with the procedural features of programming languages.
+SQL Joins are used to combine records from two or more tables based on a related column.
+
+### 1. INNER JOIN
+Returns records with matching values in both tables.
 
 **Syntax:**
 ```sql
-DECLARE 
-   <declarations section> 
-BEGIN 
-   <executable command(s)>
-EXCEPTION 
-   <exception handling> 
-END;
+SELECT columns
+FROM table1
+INNER JOIN table2
+ON table1.column = table2.column;
 ```
 
-### Basic Components of PL/SQL Block:
-- DECLARE: Section to declare variables and constants.
-- BEGIN: The execution section that contains PL/SQL statements.
-- EXCEPTION: Handles errors or exceptions that occur in the program.
-- END: Marks the end of the PL/SQL block.
+### 2. LEFT JOIN
+Returns all records from the left table, and matched records from the right.
 
-# PL/SQL Programs – Steps and Expected Output
+**Syntax:**
 
-## 1. Write a PL/SQL program to find the Greatest of Two Numbers
-
-### Steps:
-- Declare two numeric variables and initialize them.
-- Use an `IF` statement to compare the values.
-- Display the greater number using `DBMS_OUTPUT.PUT_LINE`.
-
-**Expected Output:**  
-Greater number is: 80
-program
+```sql
+SELECT columns
+FROM table1
+LEFT JOIN table2
+ON table1.column = table2.column;
 ```
-DECLARE
-    n NUMBER := 10;     -- Value of N
-    i NUMBER := 1;      -- Counter variable
-    sum NUMBER := 0;    -- Initialize sum
-BEGIN
-    WHILE i <= n LOOP
-        sum := sum + i; -- Add current number to sum
-        i := i + 1;     -- Increment counter
-    END LOOP;
+### 3. RIGHT JOIN
+Returns all records from the right table, and matched records from the left.
 
-    DBMS_OUTPUT.PUT_LINE('Sum of first ' || n || ' natural numbers is: ' || sum);
-END;
+**Syntax:**
 
+```sql
+SELECT columns
+FROM table1
+RIGHT JOIN table2
+ON table1.column = table2.column;
 ```
-## output
+### 4. FULL OUTER JOIN
+Returns all records when there is a match in either left or right table.
+
+**Syntax:**
+
+```sql
+SELECT columns
+FROM table1
+FULL OUTER JOIN table2
+ON table1.column = table2.column;
+```
+
+**Question 1**
+--
+From the following tables write a SQL query to find those orders where the order amount exists between 500 and 2000. Return ord_no, purch_amt, cust_name, city.
+
+Sample table: customer
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
+        3008 | Julian Green   | London     |   300 |        5002
+        3004 | Fabian Johnson | Paris      |   300 |        5006
+        3009 | Geoff Cameron  | Berlin     |   100 |        5003
+        3003 | Jozy Altidor   | Moscow     |   200 |        5007
+        3001 | Brad Guzan     | London     |       |        5005
+        
+Sample table: orders
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+----------  ----------  ----------  -----------  -----------
+70001       150.5       2012-10-05  3005         5002
+70009       270.65      2012-09-10  3001         5005
+70002       65.26       2012-10-05  3002         5001
+70004       110.5       2012-08-17  3009         5003
+70007       948.5       2012-09-10  3005         5002
+70005       2400.6      2012-07-27  3007         5001
+70008       5760        2012-09-10  3002         5001
+70010       1983.43     2012-10-10  3004         5006
+70003       2480.4      2012-10-10  3009         5003
+70012       250.45      2012-06-27  3008         5002
+70011       75.29       2012-08-17  3003         5007
+70013       3045.6      2012-04-25  3002         5001
+```sql
+SELECT o.ord_no,
+o.purch_amt,
+c.cust_name,
+c.city
+FROM orders o
+INNER JOIN customer c
+  ON o.customer_id=c.customer_id
+WHERE o.purch_amt BETWEEN 500 AND 2000;
+```
+
+**Output:**
 
 
-<img width="515" height="106" alt="image" src="https://github.com/user-attachments/assets/a88601cc-ed14-44ee-a351-503bc6e44259" />
 
+<img width="659" height="198" alt="image" src="https://github.com/user-attachments/assets/9d614b9b-e3ba-4933-b5d5-2e0bc9733a6f" />
 
+**Question 2**
 ---
+From the following tables write a SQL query to find the salesperson(s) and the customer(s) he represents. Return Customer Name, city, Salesman, commission.
 
-## 2. Write a PL/SQL program to Calculate Sum of First N Natural Numbers
+Sample table: customer
 
-### Steps:
-- Declare a variable `n` and assign a value (e.g., 10).
-- Initialize a `sum` variable to 0.
-- Use a `WHILE` loop to iterate from 1 to `n`, adding each number to the sum.
-- Display the result using `DBMS_OUTPUT.PUT_LINE`.
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
+        3008 | Julian Green   | London     |   300 |        5002
+        3004 | Fabian Johnson | Paris      |   300 |        5006
+        3009 | Geoff Cameron  | Berlin     |   100 |        5003
+        3003 | Jozy Altidor   | Moscow     |   200 |        5007
+        3001 | Brad Guzan     | London     |       |        5005
+Sample table: salesman
 
-**Expected Output:**  
-Sum of first 10 natural numbers is: 55
-program
+ salesman_id |    name    |   city   | commission 
+-------------+------------+----------+------------
+        5001 | James Hoog | New York |       0.15
+        5002 | Nail Knite | Paris    |       0.13
+        5005 | Pit Alex   | London   |       0.11
+        5006 | Mc Lyon    | Paris    |       0.14
+        5007 | Paul Adam  | Rome     |       0.13
+        5003 | Lauson Hen | San Jose |       0.12
+```sql
+SELECT c.cust_name AS "Customer Name",
+c.city,
+s.name AS Salesman,
+s.commission
+FROM customer c
+INNER JOIN salesman s
+  ON c.salesman_id=s.salesman_id;
+  
 ```
-DECLARE
-    n NUMBER := 10;     -- Value of N
-    i NUMBER := 1;      -- Counter variable
-    sum NUMBER := 0;    -- Initialize sum
-BEGIN
-    WHILE i <= n LOOP
-        sum := sum + i; -- Add current number to sum
-        i := i + 1;     -- Increment counter
-    END LOOP;
 
-    DBMS_OUTPUT.PUT_LINE('Sum of first ' || n || ' natural numbers is: ' || sum);
-END;
-
-```
-## output 
+**Output:**
 
 
-<img width="570" height="112" alt="image" src="https://github.com/user-attachments/assets/e4ee6cd5-6e60-425d-85d3-770705b98928" />
+<img width="660" height="416" alt="image" src="https://github.com/user-attachments/assets/5ea19543-8051-4ce3-bb6f-2520fa3b4cfc" />
 
-
-## 3. Write a PL/SQL program to generate Fibonacci series
-
-### Steps:
-- Declare the variable `n` to indicate how many terms to generate.
-- Initialize the first two Fibonacci numbers (0 and 1).
-- Use a loop to generate the next terms using the formula `c = a + b`.
-- Print each term in the series.
-
-**Expected Output:**  
-
-
-n = 7  
-Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
-program
-```
-SET SERVEROUTPUT ON;
-DECLARE
-    num NUMBER := &n;
-    a NUMBER := 0;
-    b NUMBER := 1;
-    c NUMBER;
-    i NUMBER := 3;
-BEGIN
-    DBMS_OUTPUT.PUT_LINE('n = ' || num);
-    DBMS_OUTPUT.PUT('Fibonacci sequence: ' || a || ', ' || b);
-
-    WHILE i <= num LOOP
-        c := a + b;
-        DBMS_OUTPUT.PUT(', ' || c);
-        a := b;
-        b := c;
-        i := i + 1;
-    END LOOP;
-
-    DBMS_OUTPUT.NEW_LINE;
-END;
-
-
-```
-## output 
-
-
-<img width="317" height="116" alt="image" src="https://github.com/user-attachments/assets/cea79cf5-fcdb-4166-a7da-1eb4fa66daa3" />
-
+**Question 3**
 ---
-
-## 4. Write a PL/SQL Program to display the number in Reverse Order
-
-### Steps:
-- Declare a variable `n` and assign a value (e.g., 1535).
-- Use a loop to extract each digit using modulo and reverse the number.
-- Display the reversed number.
-
-**Expected Output:**  
-
-
-n = 1535  
-Reversed number is 5351
-program
+From the following tables write a SQL query to locate those salespeople who do not live in the same city where their customers live and have received a commission of more than 12% from the company. Return Customer Name, customer city, Salesman, salesman city, commission.
+Sample table: customer
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
+        3008 | Julian Green   | London     |   300 |        5002
+        3004 | Fabian Johnson | Paris      |   300 |        5006
+        3009 | Geoff Cameron  | Berlin     |   100 |        5003
+        3003 | Jozy Altidor   | Moscow     |   200 |        5007
+        3001 | Brad Guzan     | London     |       |        5005
+Sample table: salesman
+ salesman_id |    name    |   city   | commission 
+-------------+------------+----------+------------
+        5001 | James Hoog | New York |       0.15
+        5002 | Nail Knite | Paris    |       0.13
+        5005 | Pit Alex   | London   |       0.11
+        5006 | Mc Lyon    | Paris    |       0.14
+        5007 | Paul Adam  | Rome     |       0.13
+        5003 | Lauson Hen | San Jose |       0.12
+```sql
+SELECT c.cust_name AS "Customer Name",
+c.city,
+s.name AS Salesman,
+s.city,
+s.commission
+FROM customer c
+JOIN salesman s
+  ON c.salesman_id=s.salesman_id
+WHERE c.city<>s.city AND s.commission>0.12;
 ```
-DECLARE
-    n NUMBER := 1535;
-    remainder NUMBER;
-    reverse_num NUMBER := 0;
-BEGIN
-    WHILE n > 0 LOOP
-        remainder := MOD(n,10);
-        reverse_num := reverse_num * 10 + remainder;
-        n := TRUNC(n/10);
-    END LOOP;
 
-    DBMS_OUTPUT.PUT_LINE('Reversed number is ' || reverse_num);
-END;
-```
-## output
+**Output:**
 
 
-<img width="306" height="106" alt="image" src="https://github.com/user-attachments/assets/913ac743-7ebe-4683-9785-a9cb6c125548" />
 
+<img width="660" height="235" alt="image" src="https://github.com/user-attachments/assets/eb113d7d-e635-44de-b914-4075bb8b68ec" />
+
+**Question 4**
 ---
+Write the SQL query that achieves the selection of all columns from the "customer" table (aliased as "c"), with a left join on the "salesman_id" column and a condition filtering for salesman with the name 'Mc Lyon'.
 
-## 5. Write a PL/SQL program to find the largest of three numbers
-
-### Steps:
-- Declare three numeric variables `a`, `b`, and `c`.
-- Use nested `IF-ELSIF-ELSE` conditions to find the largest among the three.
-- Display the largest number.
-
-**Expected Output:**  
-
-
-a = 10, b = 9, c = 15  
-Largest of three number is 15
-program
+Customer Table: (customer_id, cust_name, city, grade, salesman_id) Salesman Table: (salesman_id, name, city, commission)
+```sql
+SELECT
+c.customer_id,
+c.cust_name,
+c.city,
+c.grade,
+s.salesman_id
+FROM customer c
+LEFT JOIN salesman s
+  ON c.salesman_id=s.salesman_id
+WHERE s.name="Mc Lyon";
 ```
-DECLARE
-    a NUMBER := 10;
-    b NUMBER := 9;
-    c NUMBER := 15;
-BEGIN
-    IF a > b AND a > c THEN
-        DBMS_OUTPUT.PUT_LINE('Largest number is ' || a);
-    ELSIF b > a AND b > c THEN
-        DBMS_OUTPUT.PUT_LINE('Largest number is ' || b);
-    ELSE
-        DBMS_OUTPUT.PUT_LINE('Largest number is ' || c);
-    END IF;
-END;
-```
-## output
 
-<img width="365" height="109" alt="image" src="https://github.com/user-attachments/assets/ef21b32e-ad9f-43e1-a2ce-49fa52ef0736" />
+**Output:**
+
+
+
+<img width="665" height="138" alt="image" src="https://github.com/user-attachments/assets/1e480537-6fcb-49f6-a542-f969e6e36090" />
+
+**Question 5**
+---
+Write an SQL query to select all columns from the 'customer' table (aliased as 'c') by performing a LEFT JOIN with the 'orders' table on the 'customer_id' column, including only those orders where the order date falls between '2012-08-01' and '2012-08-30'.
+
+'customer' Table: (customer_id, cust_name, city, grade, salesman_id) 'orders' Table: (ord_no, purch_amt, ord_date, customer_id, salesman_id)
+```sql
+SELECT
+c.*
+FROM customer c
+LEFT JOIN orders o
+  ON c.customer_id=o.customer_id
+WHERE o.ord_date BETWEEN "2012-08-01" AND "2012-08-30";
+```
+
+**Output:**
+
+
+
+<img width="661" height="174" alt="image" src="https://github.com/user-attachments/assets/5ad927bb-105a-4e74-ba67-b32017040ea7" />
+
+**Question 6**
+---
+Write the SQL query that achieves the selection of the first name from the "patients" table and all columns from the "surgeries" table, with an inner join on the "patient_id" column. Include conditions to filter for patients discharged between '2024-03-01' and '2024-03-31' but not admitted during the same period.
+PATIENTS TABLE:
+name             type
+---------------  ---------------
+patient_id       INT
+first_name       VARCHAR(50)
+last_name        VARCHAR(50)
+date_of_birth    DATE
+admission_date   DATE
+discharge_date   DATE
+doctor_id        INT
+SURGERIES TABLE:
+name             type
+---------------  ---------------
+surgery_id       INT
+patient_id       INT
+surgeon_id       INT
+surgery_date     DATE
+```sql
+SELECT p.first_name,s.*
+FROM patients p
+INNER JOIN surgeries s
+  ON p.patient_id=s.patient_id
+WHERE discharge_date BETWEEN "2024-03-01" AND "2024-03-31";
+
+```
+
+**Output:**
+
+
+
+<img width="657" height="139" alt="image" src="https://github.com/user-attachments/assets/01d239bd-f095-4e23-b00b-fdf19dd7f2be" />
+
+**Question 7**
+---
+Write the SQL query that accomplishes the selection of the first name from the "patients" table and all columns from the "surgeries" table, with an inner join on the "patient_id" column and a condition filtering for patients with the first name 'Alice'.
+PATIENTS TABLE:
+
+name             type
+---------------  ---------------
+patient_id       INT
+first_name       VARCHAR(50)
+last_name        VARCHAR(50)
+date_of_birth    DATE
+admission_date   DATE
+discharge_date   DATE
+doctor_id        INT
+SURGERIES TABLE:
+
+name             type
+---------------  ---------------
+surgery_id       INT
+patient_id       INT
+surgeon_id       INT
+surgery_date     DATE
+
+```sql
+SELECT p.first_name,s.*
+FROM patients p
+INNER JOIN surgeries s
+  ON p.patient_id=s.patient_id
+WHERE p.first_name="Alice";
+```
+
+**Output:**
+
+
+
+<img width="660" height="131" alt="image" src="https://github.com/user-attachments/assets/74a88099-f1c4-45a1-ae11-047f62534742" />
+
+**Question 8**
+---
+From the following tables write a SQL query to find those customers with a grade less than 300. Return cust_name, customer city, grade, Salesman, salesmancity. The result should be ordered by ascending customer_id.
+
+Sample table: customer
+
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
+        3008 | Julian Green   | London     |   300 |        5002
+        3004 | Fabian Johnson | Paris      |   300 |        5006
+        3009 | Geoff Cameron  | Berlin     |   100 |        5003
+        3003 | Jozy Altidor   | Moscow     |   200 |        5007
+        3001 | Brad Guzan     | London     |       |        5005
+Sample table: salesman
+
+ salesman_id |    name    |   city   | commission 
+-------------+------------+----------+------------
+        5001 | James Hoog | New York |       0.15
+        5002 | Nail Knite | Paris    |       0.13
+        5005 | Pit Alex   | London   |       0.11
+        5006 | Mc Lyon    | Paris    |       0.14
+        5007 | Paul Adam  | Rome     |       0.13
+        5003 | Lauson Hen | San Jose |       0.12
+```sql
+SELECT
+c.cust_name,
+c.city,
+c.grade,
+s.name AS Salesman,
+s.city
+FROM customer c
+INNER JOIN salesman s
+  ON c.salesman_id=s.salesman_id
+WHERE c.grade<300
+ORDER BY c.customer_id ASC;
+```
+
+**Output:**
+
+
+
+<img width="662" height="287" alt="image" src="https://github.com/user-attachments/assets/7ecca566-6b2a-47a7-b42b-c91af1f6ec10" />
+
+**Question 9**
+---
+write a SQL query to find the salesperson and customer who reside in the same city. Return Salesman, cust_name and city.
+
+Sample table: salesman
+
+ salesman_id |    name    |   city   | commission 
+-------------+------------+----------+------------
+        5001 | James Hoog | New York |       0.15
+        5002 | Nail Knite | Paris    |       0.13
+        5005 | Pit Alex   | London   |       0.11
+        5006 | Mc Lyon    | Paris    |       0.14
+        5007 | Paul Adam  | Rome     |       0.13
+        5003 | Lauson Hen | San Jose |       0.12
+Sample table: customer
+
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
+        3008 | Julian Green   | London     |   300 |        5002
+        3004 | Fabian Johnson | Paris      |   300 |        5006
+        3009 | Geoff Cameron  | Berlin     |   100 |        5003
+        3003 | Jozy Altidor   | Moscow     |   200 |        5007
+        3001 | Brad Guzan     | London     |       |        5005
+```sql
+SELECT s.name AS Salesman,
+c.cust_name,c.city
+FROM salesman s
+JOIN customer c
+  ON s.city=c.city;
+```
+
+**Output:**
+
+
+<img width="580" height="342" alt="image" src="https://github.com/user-attachments/assets/2816adb8-4ea1-485d-89c9-d0d997947c18" />
+
+**Question 10**
+---
+Write the SQL query that achieves the selection of the first name from the "patients" table, with an inner join on the "patient_id" column and a condition filtering for surgeries with a surgery date of '2024-01-15'.:
+
+PATIENTS TABLE:
+
+name             type
+---------------  ---------------
+patient_id       INT
+first_name       VARCHAR(50)
+last_name        VARCHAR(50)
+date_of_birth    DATE
+admission_date   DATE
+discharge_date   DATE
+doctor_id        INT
+SURGERIES TABLE:
+
+name             type
+---------------  ---------------
+surgery_id       INT
+patient_id       INT
+surgeon_id       INT
+surgery_date     DATE
+```sql
+SELECT p.first_name
+FROM patients p
+INNER JOIN surgeries s
+  ON p.patient_id=s.patient_id
+WHERE s.surgery_date="2024-01-15";
+```
+
+**Output:**
+
+
+
+<img width="233" height="184" alt="image" src="https://github.com/user-attachments/assets/7e7b95f1-5f22-4d9c-a383-8301f94d9d76" />
+
 
 
 ## RESULT
-Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.
-i
+Thus, the SQL queries to implement different types of joins have been executed successfully.
